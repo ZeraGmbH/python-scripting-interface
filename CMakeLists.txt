@@ -18,7 +18,7 @@ set(QT_MAJOR_VER "5" CACHE STRING "Qt major version")
 set(QTX "Qt${QT_MAJOR_VER}")
 
 find_package(${QTX} COMPONENTS Core REQUIRED)
-find_package(PythonLibs 3.8 REQUIRED)
+find_package(Python3 COMPONENTS Development REQUIRED)
 
 file(GLOB SOURCES
     src/*.cpp
@@ -33,7 +33,7 @@ file(GLOB RESOURCES
     )
 
 include_directories(
-    ${PYTHON_INCLUDE_DIRS}
+    ${Python3_INCLUDE_DIRS}
 )
 
 add_library(PythonScriptingInterface SHARED
@@ -47,7 +47,7 @@ add_library(PythonScriptingInterface SHARED
 target_link_libraries(PythonScriptingInterface
     PRIVATE
     ${QTX}::Core
-    ${PYTHON_LIBRARIES}
+    ${Python3_LIBRARIES}
 )	
 
 set_target_properties(PythonScriptingInterface PROPERTIES VERSION ${PROJECT_VERSION})
